@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>For You</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;min-height:100dvh;overflow-x:hidden;color:#5b2a45;
+ font:400 1.25rem/1.6 'Cormorant Garamond',Georgia,serif;
+ background:linear-gradient(135deg,#fff1f3,#ffd6e0,#eadcff,#ffe8d9);background-size:300% 300%;
+ animation:sky 18s ease infinite}
+@keyframes sky{50%{background-position:100% 100%}}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:72px 18px 32px}
+.screen{display:none;width:min(560px,100%);text-align:center;padding:44px 26px;border-radius:32px;
+ background:rgba(255,255,255,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+ border:1px solid rgba(255,255,255,.8);box-shadow:0 30px 70px rgba(150,60,110,.18)}
+.screen.on{display:block;animation:rise .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(30px) scale(.96)}}
+h1,h2{font-family:'Great Vibes',cursive;font-weight:400;color:#b3376b;line-height:1.2;overflow-wrap:anywhere}
+h1{font-size:clamp(3rem,13vw,5rem)}
+h2{font-size:clamp(2.2rem,9vw,3.2rem);margin-bottom:14px}
+.small{letter-spacing:.28em;text-transform:uppercase;font-size:.8rem;opacity:.75}
+button{font:600 1.15rem 'Cormorant Garamond',Georgia,serif;cursor:pointer;border:0;border-radius:99px;
+ padding:14px 34px;margin-top:26px;color:#fff;background:linear-gradient(120deg,#e0628f,#b0579f);
+ box-shadow:0 10px 24px rgba(190,70,130,.35);transition:transform .25s}
+button:hover{transform:translateY(-3px)}button:active{transform:scale(.96)}
+button:focus-visible{outline:3px solid #5b2a45;outline-offset:3px}
+.beat{font-size:4.5rem;display:inline-block;animation:beat 1.4s infinite}
+@keyframes beat{15%,45%{transform:scale(1.18)}30%{transform:scale(1)}}
+#icon{font-size:3rem}
+.swap{animation:rise .7s}
+#dots{margin-top:18px;letter-spacing:.4em;color:#c0527f}
+#hold{width:150px;height:150px;border-radius:50%;padding:0;font-size:4rem;touch-action:none;
+ user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+ background:conic-gradient(#e0628f var(--p,0%),#ffffffaa 0)}
+#letter{min-height:8em;font-style:italic}
+.sign{font-family:'Great Vibes',cursive;font-size:2rem;color:#b3376b;margin-top:10px}
+#mute{position:fixed;top:14px;right:14px;z-index:5;margin:0;padding:8px 16px;font-size:1rem;display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<button id="mute">♪ Music on</button>
+<main>
+ <section class="screen on">
+  <div class="beat">💌</div>
+  <p class="small">A surprise for</p>
+  <h1 data-k="to"></h1>
+  <p data-k="welcome"></p>
+  <button id="open">Open with love</button>
+ </section>
+
+ <section class="screen">
+  <p class="small">Things I adore</p>
+  <div id="card" aria-live="polite"><div id="icon"></div><h2 id="head"></h2><p id="text"></p></div>
+  <div id="dots"></div>
+  <button id="next">Next</button>
+ </section>
+
+ <section class="screen">
+  <h2>One last thing…</h2>
+  <p>Press and hold the heart to unlock your surprise.</p>
+  <button id="hold" aria-label="Press and hold to unlock">💗</button>
+ </section>
+
+ <section class="screen">
+  <div class="beat">💖</div>
+  <h2 data-k="surprise_title"></h2>
+  <p id="letter"></p>
+  <p class="sign" data-k="from"></p>
+  <button id="end" hidden>There's a little more</button>
+ </section>
+
+ <section class="screen">
+  <p class="small">Forever &amp; a day</p>
+  <h1 data-k="ending"></h1>
+  <p>Now come here. I owe you a hug. 🤗</p>
+  <button id="again">Relive it</button>
+ </section>
+</main>
+
+<script>
+const C = {"to": "Misba", "from": "Yours, always", "welcome": "I made a little something, just for you.", "messages": [["\u2728", "Your smile", "It can turn my most ordinary day into my favourite one."], ["\ud83e\udd0d", "Your heart", "Kind, warm and patient. The safest place I know."], ["\ud83c\udf19", "Our little things", "Silly jokes, late talks, shared food. I'd keep every one."]], "surprise_title": "I'd choose you, every single time.", "letter": "If I could give you one thing, it would be the way I see you. Then you'd know why I'm so grateful that in a world this big, I get to hold your hand.", "ending": "Thank you for being my home."}, SONG = null;
+const $ = id => document.getElementById(id);
+const screens = [...document.querySelectorAll('.screen')];
+document.querySelectorAll('[data-k]').forEach(e => e.textContent = C[e.dataset.k]);
+const show = n => { screens.forEach((s,i) => s.classList.toggle('on', i===n)); scrollTo(0,0); };
+
+/* ---- floating hearts, sparkles and bursts ---- */
+const cv = $('sky'), g = cv.getContext('2d'), bits = [];
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W, H;
+function size(){ const d = devicePixelRatio||1; W=innerWidth; H=innerHeight;
+  cv.width=W*d; cv.height=H*d; g.setTransform(d,0,0,d,0,0); }
+addEventListener('resize', size); size();
+const pick = a => a[Math.random()*a.length|0], rnd = (a,b) => a+Math.random()*(b-a);
+const colours = ['#f48fb1','#e0628f','#c89bea','#ffb3a7','#ffffff'];
+function add(x,y,vx,vy,s,life){ bits.push({x,y,vx,vy,s,life,c:pick(colours),t:rnd(0,6)}); }
+function burst(x,y,n){ if(calm) return; for(let i=0;i<n;i++){ const a=rnd(0,6.28), v=rnd(1,7);
+  add(x,y,Math.cos(a)*v,Math.sin(a)*v-2,rnd(8,22),rnd(80,160)); } }
+function heart(x,y,s){ g.beginPath(); g.moveTo(x,y+s*.35);
+  g.bezierCurveTo(x-s,y-s*.3,x-s*.45,y-s,x,y-s*.45);
+  g.bezierCurveTo(x+s*.45,y-s,x+s,y-s*.3,x,y+s*.35); g.fill(); }
+let last = 0;
+function draw(now){
+  const k = Math.min((now-last)/16.7, 3); last = now;
+  g.clearRect(0,0,W,H);
+  if(!calm && Math.random()<.07*k) add(rnd(0,W),H+20,0,-rnd(.5,1.4),rnd(7,20),1200);
+  for(let i=bits.length-1;i>=0;i--){
+    const p=bits[i]; p.life-=k; p.t+=.03*k;
+    p.x+=(p.vx+Math.sin(p.t)*.5)*k; p.y+=p.vy*k; p.vx*=.98;
+    if(p.vy>-1.2) p.vy+=.03*k;
+    if(p.life<0||p.y<-30||p.y>H+40){ bits.splice(i,1); continue; }
+    g.globalAlpha=Math.min(1,p.life/60)*.8; g.fillStyle=p.c; heart(p.x,p.y,p.s);
+  }
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+addEventListener('pointerdown', e => burst(e.clientX,e.clientY,6));
+
+/* ---- music: your music.mp3, or an original music-box tune ---- */
+let audio, ctx, master, playing=false, step=0, nextAt=0;
+const chords = [[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,64]];
+const pattern = [0,1,2,3,2,1,2,1];
+function note(m,t,len,vol){
+  const o=ctx.createOscillator(), a=ctx.createGain();
+  o.type='sine'; o.frequency.value=440*2**((m-69)/12);
+  a.gain.setValueAtTime(0,t); a.gain.linearRampToValueAtTime(vol,t+.02);
+  a.gain.exponentialRampToValueAtTime(.001,t+len);
+  o.connect(a).connect(master); o.start(t); o.stop(t+len);
+}
+function schedule(){
+  if(nextAt < ctx.currentTime) nextAt = ctx.currentTime+.05;
+  while(nextAt < ctx.currentTime+1){
+    const ch=chords[(step/8|0)%4], i=step%8;
+    note(ch[pattern[i]]+12, nextAt, 1.8, .11);
+    if(i===0) note(ch[0]-12, nextAt, 3.2, .12);
+    step++; nextAt+=.38;
+  }
+}
+function startMusic(){
+  playing=true;
+  if(SONG){ audio = audio || Object.assign(new Audio(SONG),{loop:true,volume:.6}); audio.play().catch(()=>{}); return; }
+  if(!ctx){ ctx=new (window.AudioContext||window.webkitAudioContext)();
+    master=ctx.createGain(); master.connect(ctx.destination); setInterval(()=>playing&&schedule(),200); }
+  ctx.resume(); master.gain.value=1;
+}
+$('mute').onclick = () => {
+  if(playing){ playing=false; if(audio) audio.pause(); if(master) master.gain.value=0; }
+  else startMusic();
+  $('mute').textContent = playing ? '♪ Music on' : '♪ Music off';
+};
+
+/* ---- story ---- */
+let m = 0;
+function card(){
+  const [i,h,t]=C.messages[m];
+  $('icon').textContent=i; $('head').textContent=h; $('text').textContent=t;
+  $('card').classList.remove('swap'); void $('card').offsetWidth; $('card').classList.add('swap');
+  $('dots').textContent=C.messages.map((_,n)=>n===m?'♥':'♡').join('');
+  $('next').textContent = m===C.messages.length-1 ? 'My surprise?' : 'Next';
+}
+$('open').onclick = () => { startMusic(); $('mute').style.display='block'; m=0; card(); show(1); };
+$('next').onclick = () => { if(++m < C.messages.length) card(); else show(2); };
+
+let held=0, timer=null;
+const hold=$('hold');
+const setP = () => hold.style.setProperty('--p', held+'%');
+function press(){ if(timer) return; timer=setInterval(()=>{ held+=2; setP(); if(held>=100) reveal(); },30); }
+function release(){ clearInterval(timer); timer=null; held=0; setP(); }
+hold.addEventListener('pointerdown', press);
+['pointerup','pointerleave','pointercancel'].forEach(e => hold.addEventListener(e, release));
+hold.addEventListener('keydown', e => { if(e.key===' '||e.key==='Enter'){ e.preventDefault(); press(); } });
+hold.addEventListener('keyup', release);
+hold.oncontextmenu = e => e.preventDefault();
+
+let typer;
+function reveal(){
+  release(); show(3);
+  [0,350,700].forEach((d,i)=>setTimeout(()=>burst(W*[.5,.2,.8][i], H*[.4,.3,.3][i], 60), d));
+  let n=0; $('letter').textContent=''; $('end').hidden=true; clearInterval(typer);
+  typer=setInterval(()=>{ $('letter').textContent=C.letter.slice(0,++n);
+    if(n>=C.letter.length){ clearInterval(typer); $('end').hidden=false; } },45);
+}
+$('end').onclick = () => { show(4); burst(W/2,H/3,90); };
+$('again').onclick = () => show(0);
+</script>
+</body>
+</html>
