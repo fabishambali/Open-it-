@@ -2,192 +2,97 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>For You</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2d1457">
+<title>A little gift for Bestie</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;min-height:100dvh;overflow-x:hidden;color:#5b2a45;
- font:400 1.25rem/1.6 'Cormorant Garamond',Georgia,serif;
- background:linear-gradient(135deg,#fff1f3,#ffd6e0,#eadcff,#ffe8d9);background-size:300% 300%;
- animation:sky 18s ease infinite}
-@keyframes sky{50%{background-position:100% 100%}}
-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-main{position:relative;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:72px 18px 32px}
-.screen{display:none;width:min(560px,100%);text-align:center;padding:44px 26px;border-radius:32px;
- background:rgba(255,255,255,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
- border:1px solid rgba(255,255,255,.8);box-shadow:0 30px 70px rgba(150,60,110,.18)}
-.screen.on{display:block;animation:rise .9s cubic-bezier(.2,.8,.2,1)}
-@keyframes rise{from{opacity:0;transform:translateY(30px) scale(.96)}}
-h1,h2{font-family:'Great Vibes',cursive;font-weight:400;color:#b3376b;line-height:1.2;overflow-wrap:anywhere}
-h1{font-size:clamp(3rem,13vw,5rem)}
-h2{font-size:clamp(2.2rem,9vw,3.2rem);margin-bottom:14px}
-.small{letter-spacing:.28em;text-transform:uppercase;font-size:.8rem;opacity:.75}
-button{font:600 1.15rem 'Cormorant Garamond',Georgia,serif;cursor:pointer;border:0;border-radius:99px;
- padding:14px 34px;margin-top:26px;color:#fff;background:linear-gradient(120deg,#e0628f,#b0579f);
- box-shadow:0 10px 24px rgba(190,70,130,.35);transition:transform .25s}
-button:hover{transform:translateY(-3px)}button:active{transform:scale(.96)}
-button:focus-visible{outline:3px solid #5b2a45;outline-offset:3px}
-.beat{font-size:4.5rem;display:inline-block;animation:beat 1.4s infinite}
-@keyframes beat{15%,45%{transform:scale(1.18)}30%{transform:scale(1)}}
-#icon{font-size:3rem}
-.swap{animation:rise .7s}
-#dots{margin-top:18px;letter-spacing:.4em;color:#c0527f}
-#hold{width:150px;height:150px;border-radius:50%;padding:0;font-size:4rem;touch-action:none;
- user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
- background:conic-gradient(#e0628f var(--p,0%),#ffffffaa 0)}
-#letter{min-height:8em;font-style:italic}
-.sign{font-family:'Great Vibes',cursive;font-size:2rem;color:#b3376b;margin-top:10px}
-#mute{position:fixed;top:14px;right:14px;z-index:5;margin:0;padding:8px 16px;font-size:1rem;display:none}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+:root{--pink:#ff7eb9;--pink2:#ffc2e0;--purple:#b388ff;--lav:#e4d4ff;--cream:#fff6fb;--ink:#4a2360;--card:#3b1d63}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:white;font-family:Georgia,'Times New Roman',serif;background:linear-gradient(135deg,#160b33,#2d1457 42%,#5a2378 75%,#8e3b8c);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#fff9 1px,transparent 1.5px);background-size:47px 47px;opacity:.32;animation:twinkle 4s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.12}}
+#floaties{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.float{position:absolute;bottom:-50px;color:#ffb4d9;opacity:.65;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-115vh) rotate(35deg);opacity:0}}
+main{position:relative;z-index:1;min-height:100svh;display:grid;place-items:center;padding:24px 14px}
+.screen{width:min(760px,100%);text-align:center;animation:appear .65s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(2rem,7vw,3.3rem);line-height:1.12;margin:0 0 12px;color:white}
+h2{font-size:clamp(1.65rem,6vw,2.4rem);margin:0 0 8px}
+.subtitle{color:var(--pink2);font-style:italic;margin:0 0 28px;font-size:1.12rem}
+.bigheart{font-size:clamp(6rem,25vw,10rem);color:var(--pink);text-shadow:0 0 35px #ff7eb988;animation:beat 1.5s infinite;line-height:1.3}
+@keyframes beat{50%{transform:scale(1.09)}}
+button{border:0;border-radius:999px;padding:14px 24px;background:var(--pink);color:#401b4e;font-weight:700;font-size:1rem;cursor:pointer;box-shadow:0 8px 24px #12062566;transition:transform .2s,filter .2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+button.secondary{background:var(--purple);color:#26123f}
+.card{background:var(--cream);color:var(--ink);border:2px solid var(--pink);border-radius:24px;padding:clamp(22px,5vw,42px);box-shadow:0 18px 50px #10051f55;text-align:left;white-space:pre-line;font:1.08rem/1.75 system-ui,sans-serif;min-height:180px}
+.smallhint{color:var(--lav);font: .95rem system-ui,sans-serif;margin-top:22px;cursor:pointer;text-decoration:underline}
+.quote-card{max-width:620px;margin:24px auto 30px;padding:34px 24px;border-radius:24px;background:#3b1d63aa;border:1px solid #b388ff88;font-size:clamp(1.3rem,5vw,2rem);font-style:italic;min-height:170px;display:grid;place-items:center}
+.arrows{display:flex;justify-content:center;gap:16px;margin:12px 0 24px}
+.dots{display:flex;justify-content:center;gap:9px;margin:0 0 25px}
+.dot{width:9px;height:9px;border-radius:50%;background:#b388ff}.dot.active{background:var(--pink)}
+.reasons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px auto;max-width:700px}
+.reason{min-height:125px;border:1px solid var(--purple);border-radius:20px;background:#3b1d63;padding:14px;display:grid;place-items:center;cursor:pointer;transition:.3s; font:1rem system-ui,sans-serif}
+.reason .heart{font-size:2.5rem;color:var(--pink)}
+.reason.open{background:var(--cream);color:var(--ink);border-color:var(--pink);transform:rotateY(180deg)}
+.reason.open span{transform:rotateY(180deg)}
+.counter{color:var(--pink2);font: .95rem system-ui,sans-serif;margin:12px}
+.envelope-wrap{margin:42px auto 25px;width:min(330px,85vw);height:210px;position:relative;cursor:pointer;filter:drop-shadow(0 15px 20px #14051f88)}
+.envelope{position:absolute;inset:0;background:#a9508f;border:2px solid var(--pink2);border-radius:8px;overflow:hidden}
+.envelope:before{content:"";position:absolute;inset:0;background:#f28cc0;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.flap{position:absolute;inset:0;background:#ffb4d9;clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transition:transform .7s;z-index:3}
+.seal{position:absolute;z-index:4;top:42%;left:50%;transform:translate(-50%,-50%);font-size:2.7rem;color:#d6336c}
+.paper{position:absolute;z-index:2;left:7%;right:7%;top:12%;height:76%;background:var(--cream);border-radius:8px;transition:transform .8s, height .8s;display:grid;place-items:center;color:var(--ink);font:1rem system-ui,sans-serif;padding:16px}
+.envelope-wrap.open .flap{transform:rotateX(180deg)}
+.envelope-wrap.open .paper{transform:translateY(-105px);height:130%;z-index:5}
+.secret{display:none;max-width:600px;margin:20px auto;background:var(--cream);color:var(--ink);padding:25px;border-radius:20px;white-space:pre-line;font:1.05rem/1.7 system-ui,sans-serif}
+.envelope-wrap.open+.secret{display:block;animation:appear .7s}
+.final-heart{font-size:clamp(7rem,28vw,12rem);color:var(--pink);text-shadow:0 0 40px #ff7eb9aa;animation:beat 1.5s infinite}
+.signature{color:var(--pink2);font-style:italic;font-size:1.2rem;margin:24px}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:25px}
+@media(max-width:560px){.reasons{grid-template-columns:repeat(2,minmax(0,1fr))}.reason{min-height:112px;padding:10px}.card{font-size:1rem}.subtitle{margin-bottom:20px}}
 </style>
 </head>
 <body>
-<canvas id="sky" aria-hidden="true"></canvas>
-<button id="mute">♪ Music on</button>
-<main>
- <section class="screen on">
-  <div class="beat">💌</div>
-  <p class="small">A surprise for</p>
-  <h1 data-k="to"></h1>
-  <p data-k="welcome"></p>
-  <button id="open">Open with love</button>
- </section>
-
- <section class="screen">
-  <p class="small">Things I adore</p>
-  <div id="card" aria-live="polite"><div id="icon"></div><h2 id="head"></h2><p id="text"></p></div>
-  <div id="dots"></div>
-  <button id="next">Next</button>
- </section>
-
- <section class="screen">
-  <h2>One last thing…</h2>
-  <p>Press and hold the heart to unlock your surprise.</p>
-  <button id="hold" aria-label="Press and hold to unlock">💗</button>
- </section>
-
- <section class="screen">
-  <div class="beat">💖</div>
-  <h2 data-k="surprise_title"></h2>
-  <p id="letter"></p>
-  <p class="sign" data-k="from"></p>
-  <button id="end" hidden>There's a little more</button>
- </section>
-
- <section class="screen">
-  <p class="small">Forever &amp; a day</p>
-  <h1 data-k="ending"></h1>
-  <p>Now come here. I owe you a hug. 🤗</p>
-  <button id="again">Relive it</button>
- </section>
-</main>
-
+<div id="floaties" aria-hidden="true"></div>
+<main><section class="screen" id="app"></section></main>
 <script>
-const C = {"to": "Misba", "from": "Yours, always", "welcome": "I made a little something, just for you.", "messages": [["\u2728", "Your smile", "It can turn my most ordinary day into my favourite one."], ["\ud83e\udd0d", "Your heart", "Kind, warm and patient. The safest place I know."], ["\ud83c\udf19", "Our little things", "Silly jokes, late talks, shared food. I'd keep every one."]], "surprise_title": "I'd choose you, every single time.", "letter": "If I could give you one thing, it would be the way I see you. Then you'd know why I'm so grateful that in a world this big, I get to hold your hand.", "ending": "Thank you for being my home."}, SONG = null;
-const $ = id => document.getElementById(id);
-const screens = [...document.querySelectorAll('.screen')];
-document.querySelectorAll('[data-k]').forEach(e => e.textContent = C[e.dataset.k]);
-const show = n => { screens.forEach((s,i) => s.classList.toggle('on', i===n)); scrollTo(0,0); };
-
-/* ---- floating hearts, sparkles and bursts ---- */
-const cv = $('sky'), g = cv.getContext('2d'), bits = [];
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let W, H;
-function size(){ const d = devicePixelRatio||1; W=innerWidth; H=innerHeight;
-  cv.width=W*d; cv.height=H*d; g.setTransform(d,0,0,d,0,0); }
-addEventListener('resize', size); size();
-const pick = a => a[Math.random()*a.length|0], rnd = (a,b) => a+Math.random()*(b-a);
-const colours = ['#f48fb1','#e0628f','#c89bea','#ffb3a7','#ffffff'];
-function add(x,y,vx,vy,s,life){ bits.push({x,y,vx,vy,s,life,c:pick(colours),t:rnd(0,6)}); }
-function burst(x,y,n){ if(calm) return; for(let i=0;i<n;i++){ const a=rnd(0,6.28), v=rnd(1,7);
-  add(x,y,Math.cos(a)*v,Math.sin(a)*v-2,rnd(8,22),rnd(80,160)); } }
-function heart(x,y,s){ g.beginPath(); g.moveTo(x,y+s*.35);
-  g.bezierCurveTo(x-s,y-s*.3,x-s*.45,y-s,x,y-s*.45);
-  g.bezierCurveTo(x+s*.45,y-s,x+s,y-s*.3,x,y+s*.35); g.fill(); }
-let last = 0;
-function draw(now){
-  const k = Math.min((now-last)/16.7, 3); last = now;
-  g.clearRect(0,0,W,H);
-  if(!calm && Math.random()<.07*k) add(rnd(0,W),H+20,0,-rnd(.5,1.4),rnd(7,20),1200);
-  for(let i=bits.length-1;i>=0;i--){
-    const p=bits[i]; p.life-=k; p.t+=.03*k;
-    p.x+=(p.vx+Math.sin(p.t)*.5)*k; p.y+=p.vy*k; p.vx*=.98;
-    if(p.vy>-1.2) p.vy+=.03*k;
-    if(p.life<0||p.y<-30||p.y>H+40){ bits.splice(i,1); continue; }
-    g.globalAlpha=Math.min(1,p.life/60)*.8; g.fillStyle=p.c; heart(p.x,p.y,p.s);
-  }
-  requestAnimationFrame(draw);
-}
-requestAnimationFrame(draw);
-addEventListener('pointerdown', e => burst(e.clientX,e.clientY,6));
-
-/* ---- music: your music.mp3, or an original music-box tune ---- */
-let audio, ctx, master, playing=false, step=0, nextAt=0;
-const chords = [[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,64]];
-const pattern = [0,1,2,3,2,1,2,1];
-function note(m,t,len,vol){
-  const o=ctx.createOscillator(), a=ctx.createGain();
-  o.type='sine'; o.frequency.value=440*2**((m-69)/12);
-  a.gain.setValueAtTime(0,t); a.gain.linearRampToValueAtTime(vol,t+.02);
-  a.gain.exponentialRampToValueAtTime(.001,t+len);
-  o.connect(a).connect(master); o.start(t); o.stop(t+len);
-}
-function schedule(){
-  if(nextAt < ctx.currentTime) nextAt = ctx.currentTime+.05;
-  while(nextAt < ctx.currentTime+1){
-    const ch=chords[(step/8|0)%4], i=step%8;
-    note(ch[pattern[i]]+12, nextAt, 1.8, .11);
-    if(i===0) note(ch[0]-12, nextAt, 3.2, .12);
-    step++; nextAt+=.38;
-  }
-}
-function startMusic(){
-  playing=true;
-  if(SONG){ audio = audio || Object.assign(new Audio(SONG),{loop:true,volume:.6}); audio.play().catch(()=>{}); return; }
-  if(!ctx){ ctx=new (window.AudioContext||window.webkitAudioContext)();
-    master=ctx.createGain(); master.connect(ctx.destination); setInterval(()=>playing&&schedule(),200); }
-  ctx.resume(); master.gain.value=1;
-}
-$('mute').onclick = () => {
-  if(playing){ playing=false; if(audio) audio.pause(); if(master) master.gain.value=0; }
-  else startMusic();
-  $('mute').textContent = playing ? '♪ Music on' : '♪ Music off';
-};
-
-/* ---- story ---- */
-let m = 0;
-function card(){
-  const [i,h,t]=C.messages[m];
-  $('icon').textContent=i; $('head').textContent=h; $('text').textContent=t;
-  $('card').classList.remove('swap'); void $('card').offsetWidth; $('card').classList.add('swap');
-  $('dots').textContent=C.messages.map((_,n)=>n===m?'♥':'♡').join('');
-  $('next').textContent = m===C.messages.length-1 ? 'My surprise?' : 'Next';
-}
-$('open').onclick = () => { startMusic(); $('mute').style.display='block'; m=0; card(); show(1); };
-$('next').onclick = () => { if(++m < C.messages.length) card(); else show(2); };
-
-let held=0, timer=null;
-const hold=$('hold');
-const setP = () => hold.style.setProperty('--p', held+'%');
-function press(){ if(timer) return; timer=setInterval(()=>{ held+=2; setP(); if(held>=100) reveal(); },30); }
-function release(){ clearInterval(timer); timer=null; held=0; setP(); }
-hold.addEventListener('pointerdown', press);
-['pointerup','pointerleave','pointercancel'].forEach(e => hold.addEventListener(e, release));
-hold.addEventListener('keydown', e => { if(e.key===' '||e.key==='Enter'){ e.preventDefault(); press(); } });
-hold.addEventListener('keyup', release);
-hold.oncontextmenu = e => e.preventDefault();
-
-let typer;
-function reveal(){
-  release(); show(3);
-  [0,350,700].forEach((d,i)=>setTimeout(()=>burst(W*[.5,.2,.8][i], H*[.4,.3,.3][i], 60), d));
-  let n=0; $('letter').textContent=''; $('end').hidden=true; clearInterval(typer);
-  typer=setInterval(()=>{ $('letter').textContent=C.letter.slice(0,++n);
-    if(n>=C.letter.length){ clearInterval(typer); $('end').hidden=false; } },45);
-}
-$('end').onclick = () => { show(4); burst(W/2,H/3,90); };
-$('again').onclick = () => show(0);
+/* CUSTOMISE YOUR GIFT HERE */
+const HER_NAME = "Bestie";
+const YOUR_NAME = "Me";
+const WELCOME_TITLE = "Hey, Someone Special! 💗";
+const WELCOME_SUBTITLE = "{name}, I made a tiny universe just for you.";
+const TYPING_MESSAGE = `Dear {name},\n\nSome people make life louder. You make it softer, brighter and so much more fun.\n\nThank you for the late night talks, the silly jokes, and for staying even on the days when I wasn't easy to be around.\n\nI don't say it enough, so here it is: I'm really lucky to have you.`;
+const QUOTES = [
+"A best friend is the one who hears what you didn't say.",
+"Some friendships feel like home, no matter where you are.",
+"We don't have to talk every day to know we're still us.",
+"Life gave me many things, but you're one of my favourites.",
+"You are the sunshine I didn't know my sky was missing."
+];
+const REASONS = [
+"Your laugh can fix a bad day.",
+"You listen without judging.",
+"You're kind, even when no one is watching.",
+"You believe in me when I forget to.",
+"You make boring moments fun.",
+"You're simply, wonderfully you."
+];
+const SECRET_MESSAGE = `Here's my secret, {name}:\n\nWhenever something good or funny happens, you're one of the first people I want to tell.\n\nPlease stay exactly as magical as you are.\n\nWith all my heart,\n{me}`;
+const FINAL_MESSAGE = "No matter how busy life gets, you'll always be one of my favourite people.";
+const app=document.getElementById('app');
+const fill=s=>s.replaceAll('{name}',HER_NAME).replaceAll('{me}',YOUR_NAME);
+function floaties(){const host=document.getElementById('floaties');for(let i=0;i<22;i++){let e=document.createElement('span');e.className='float';e.textContent=Math.random()>.5?'♥':'✦';e.style.left=Math.random()*100+'%';e.style.animationDuration=(9+Math.random()*13)+'s';e.style.animationDelay=(-Math.random()*18)+'s';e.style.fontSize=(12+Math.random()*22)+'px';host.append(e)}}
+floaties();
+function button(label,fn,secondary=false){let b=document.createElement('button');b.textContent=label;if(secondary)b.className='secondary';b.onclick=fn;return b}
+function heading(title,sub){let h=document.createElement('h2');h.textContent=title;let p=document.createElement('p');p.className='subtitle';p.textContent=sub;app.append(h,p)}
+function renderWelcome(){app.innerHTML=`<div class="bigheart">♥</div><h1>${fill(WELCOME_TITLE)}</h1><p class="subtitle">${fill(WELCOME_SUBTITLE)}</p>`;app.append(button('Open Your Surprise',renderLetter))}
+function renderLetter(){app.innerHTML='';heading('A Little Note For You','read it slowly...');let card=document.createElement('div');card.className='card';app.append(card);let skip=document.createElement('div');skip.className='smallhint';skip.textContent='click here to skip typing';app.append(skip);let message=fill(TYPING_MESSAGE),i=0,done=false;function finish(){if(done)return;done=true;card.textContent=message;skip.remove();app.append(button('See more magic ✨',renderQuotes))}function type(){if(done)return;i++;card.textContent=message.slice(0,i)+'|';if(i>=message.length){finish();return}let ch=message[i-1];setTimeout(type,'.!?\\n'.includes(ch)?266:38)}skip.onclick=finish;setTimeout(type,500)}
+let quoteIndex=0,quoteTimer;
+function renderQuotes(){app.innerHTML='';heading('Words That Remind Me Of Us','little pieces of truth');let card=document.createElement('div');card.className='quote-card';app.append(card);let dots=document.createElement('div');dots.className='dots';QUOTES.forEach((_,i)=>{let d=document.createElement('span');d.className='dot';dots.append(d)});app.append(dots);function show(i){quoteIndex=(i+QUOTES.length)%QUOTES.length;card.textContent='❝ '+QUOTES[quoteIndex]+' ❞';[...dots.children].forEach((d,n)=>d.classList.toggle('active',n===quoteIndex));clearTimeout(quoteTimer);quoteTimer=setTimeout(()=>show(quoteIndex+1),4500)}let arrows=document.createElement('div');arrows.className='arrows';arrows.append(button('❮',()=>show(quoteIndex-1),true),button('❯',()=>show(quoteIndex+1),true));app.append(arrows);show(0);app.append(button('Why you’re special 💖',renderReasons))}
+function renderReasons(){app.innerHTML='';heading('Reasons Why You’re Special','tap each heart to reveal one');let grid=document.createElement('div');grid.className='reasons';let opened=new Set();let count=document.createElement('p');count.className='counter';function update(){count.textContent=opened.size===REASONS.length?'...and a million more reasons ♥':`${opened.size} of ${REASONS.length} discovered`}REASONS.forEach((reason,i)=>{let c=document.createElement('button');c.className='reason';let s=document.createElement('span');s.className='heart';s.textContent='♥';c.append(s);c.onclick=()=>{if(opened.has(i))return;opened.add(i);c.classList.add('open');s.textContent=reason;s.style.fontSize='1rem';update()};grid.append(c)});app.append(grid,count,button('There’s a letter for you 💌',renderEnvelope));update()}
+function renderEnvelope(){app.innerHTML='';heading('You’ve Got Mail','sealed with love, just for you');let wrap=document.createElement('div');wrap.className='envelope-wrap';wrap.innerHTML='<div class="envelope"></div><div class="paper">A little letter for you 💗</div><div class="flap"></div><div class="seal">♥</div>';app.append(wrap);let hint=document.createElement('p');hint.className='subtitle';hint.textContent='tap the envelope to open it';app.append(hint);let secret=document.createElement('div');secret.className='secret';secret.textContent=fill(SECRET_MESSAGE);app.append(secret);let next=button('One last thing 💗',renderFinale);next.style.display='none';app.append(next);wrap.onclick=()=>{if(wrap.classList.contains('open'))return;wrap.classList.add('open');hint.textContent='';setTimeout(()=>{secret.style.display='block';next.style.display='inline-block';secret.style.animation='appear .7s'},650)}}
+function renderFinale(){app.innerHTML=`<div class="final-heart">♥</div><h1>${HER_NAME}</h1><h2>${FINAL_MESSAGE}</h2><p class="signature">Forever your friend, ${YOUR_NAME} ♥</p>`;let actions=document.createElement('div');actions.className='actions';actions.append(button('Send a hug 🤗',()=>{for(let i=0;i<25;i++){let e=document.createElement('span');e.textContent='💗';e.style.cssText=`position:fixed;left:${Math.random()*100}%;top:${Math.random()*100}%;font-size:24px;pointer-events:none;animation:rise 2s linear forwards`;document.body.append(e);setTimeout(()=>e.remove(),2000)} }),button('Replay ↻',renderWelcome,true));app.append(actions)}
+renderWelcome();
 </script>
-</body>
-</html>
+</body></html>
